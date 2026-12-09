@@ -20,6 +20,7 @@ You can also open `index.html` directly in a modern browser.
 - A URL must point directly to audio; a normal webpage link will not work. The remote host may have its own access restrictions.
 - When a queue becomes due while another queue is playing, the new queue replaces it. If multiple queues are due at the same time, the last queue in the list starts.
 - Editing queue settings cancels the existing schedules. Select **Schedule all queues** again to apply the updated settings.
+- Queue definitions and schedules are kept in the open page, not saved between visits. Rebuild the queues after refreshing or reopening the page.
 - The browser and PC must remain available. Sleep, closing the page, or browser background throttling can delay or prevent playback.
 - Browsers may block playback until user interaction. If prompted, select **Play now**.
 - Schedules use the PC's local time zone and exist only while this page remains open; this is not a background Windows alarm.
