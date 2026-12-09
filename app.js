@@ -184,20 +184,27 @@ function finishActivePlayback(message, isError = false) {
 }
 
 async function attemptPlay() {
-  if (!activePlayback) {
+  const playback = activePlayback;
+  if (!playback) {
     return;
   }
   try {
     await audioPlayer.play();
+    if (activePlayback !== playback) {
+      return;
+    }
     playNowButton.hidden = true;
-    const track = activePlayback.schedule.tracks[activePlayback.trackIndex];
-    setStatus(`Playing ${activePlayback.schedule.name}: ${track.name}`);
+    const track = playback.schedule.tracks[playback.trackIndex];
+    setStatus(`Playing ${playback.schedule.name}: ${track.name}`);
   } catch (error) {
+    if (activePlayback !== playback) {
+      return;
+    }
     if (error.name === "NotAllowedError") {
       playNowButton.hidden = false;
       setStatus("The browser blocked playback. Press Play now to allow it.", true);
     } else {
-      const track = activePlayback.schedule.tracks[activePlayback.trackIndex];
+      const track = playback.schedule.tracks[playback.trackIndex];
       finishActivePlayback(`Could not play ${track.name}: ${error.message}`, true);
     }
   }
