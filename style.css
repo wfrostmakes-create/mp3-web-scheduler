@@ -18,7 +18,7 @@ body {
 }
 
 .panel {
-  width: min(100%, 620px);
+  width: min(100%, 820px);
   margin: 0 auto;
   padding: clamp(24px, 5vw, 44px);
   border: 1px solid #d6deea;
@@ -51,8 +51,13 @@ section {
 }
 
 h2 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 1.05rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 0.96rem;
 }
 
 label {
@@ -79,16 +84,113 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+.section-heading,
+.queue-header,
+.track-heading,
+.track-title,
+.track-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.queue-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.queue-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #d6deea;
+  border-radius: 12px;
+  background: #f9fbfe;
+}
+
+.queue-name-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.queue-time-wrap {
+  max-width: 280px;
+  margin-top: 12px;
+}
+
+.day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 16px 0;
+  padding: 10px 12px 12px;
+  border: 1px solid #c8d2e0;
+  border-radius: 8px;
+}
+
+.day-picker legend {
+  padding: 0 5px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.day-picker label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.day-picker input[type="checkbox"] {
+  width: 17px;
+  min-height: 17px;
+  margin: 0;
+  accent-color: #234f9b;
+}
+
+.track-heading {
+  margin: 18px 0 10px;
+}
+
+.tracks {
+  display: grid;
+  gap: 10px;
+}
+
+.track-row {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #d6deea;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.track-title {
+  margin-bottom: 4px;
+}
+
+.track-controls {
+  gap: 6px;
+}
+
 .or {
-  margin: 10px 0;
+  margin: 8px 0;
   color: #657187;
   font-size: 0.86rem;
 }
 
-.hint {
-  margin: 7px 0 0;
-  color: #58667c;
-  font-size: 0.84rem;
+.queue-status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  color: #4a5870;
+  font-size: 0.88rem;
+}
+
+.queue-status.error {
+  color: #a12121;
 }
 
 .actions {
@@ -99,8 +201,8 @@ button:focus-visible {
 }
 
 button {
-  min-height: 44px;
-  padding: 10px 16px;
+  min-height: 42px;
+  padding: 8px 13px;
   border: 0;
   border-radius: 8px;
   background: #234f9b;
@@ -114,13 +216,18 @@ button:hover {
   background: #193e7e;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 button.secondary {
   border: 1px solid #aebbd0;
   background: #f5f7fb;
   color: #172033;
 }
 
-button.secondary:hover {
+button.secondary:hover:not(:disabled) {
   background: #e9eef7;
 }
 
@@ -154,6 +261,20 @@ audio {
   display: none !important;
 }
 
+@media (max-width: 520px) {
+  .queue-header {
+    align-items: flex-start;
+  }
+
+  .queue-card {
+    padding: 13px;
+  }
+
+  .track-controls button {
+    padding: 6px 9px;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #e8edf7;
@@ -167,10 +288,20 @@ audio {
   }
 
   .intro,
-  .hint,
   .or,
+  .queue-status,
   .status {
     color: #bdc9dc;
+  }
+
+  .queue-card,
+  .track-row {
+    border-color: #344154;
+    background: #202c3c;
+  }
+
+  .day-picker {
+    border-color: #53647c;
   }
 
   input {
@@ -185,7 +316,7 @@ audio {
     color: #e8edf7;
   }
 
-  button.secondary:hover {
+  button.secondary:hover:not(:disabled) {
     background: #34445a;
   }
 

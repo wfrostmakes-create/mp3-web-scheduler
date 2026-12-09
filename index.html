@@ -11,37 +11,81 @@
 <body>
   <main class="panel">
     <p class="eyebrow">LOCAL AUDIO SCHEDULER</p>
-    <h1>Schedule an MP3</h1>
-    <p class="intro">Choose a file on this PC or enter a direct audio URL, then pick when it should play.</p>
+    <h1>Schedule MP3 queues</h1>
+    <p class="intro">Create independent song queues from files on this PC or direct audio links. Each queue plays in order at its scheduled time on the days you choose.</p>
 
-    <section aria-labelledby="audio-heading">
-      <h2 id="audio-heading">1. Choose audio</h2>
-      <label for="audio-file">MP3 file on this PC</label>
-      <input id="audio-file" type="file" accept="audio/mpeg,.mp3">
-      <p class="or">or</p>
-      <label for="audio-url">Direct audio URL</label>
-      <input id="audio-url" type="url" inputmode="url" placeholder="https://example.com/audio.mp3" autocomplete="url">
-      <p class="hint">Use a direct link to an audio file, not a regular webpage. A selected local file stays in this browser.</p>
-    </section>
-
-    <section aria-labelledby="time-heading">
-      <h2 id="time-heading">2. Set playback time</h2>
-      <label for="play-at">Play once at (your local time)</label>
-      <input id="play-at" type="datetime-local" step="1">
+    <section aria-labelledby="queues-heading">
+      <div class="section-heading">
+        <h2 id="queues-heading">Your queues</h2>
+        <button id="add-queue-button" type="button" class="secondary">Add queue</button>
+      </div>
+      <div id="queue-list" class="queue-list"></div>
     </section>
 
     <div class="actions">
-      <button id="schedule-button" type="button">Schedule playback</button>
+      <button id="schedule-button" type="button">Schedule all queues</button>
+      <button id="cancel-button" type="button" class="secondary" hidden>Cancel schedules / stop</button>
       <button id="play-now-button" type="button" class="secondary" hidden>Play now</button>
-      <button id="cancel-button" type="button" class="secondary" hidden>Cancel / stop</button>
     </div>
-    <p id="status" class="status" role="status" aria-live="polite">Choose audio and a future time to get started.</p>
+    <p id="status" class="status" role="status" aria-live="polite">Add songs, choose days and a time for each queue, then schedule them.</p>
 
     <audio id="audio-player" controls preload="none"></audio>
 
     <aside class="notice">
-      <strong>Keep this page open.</strong> Playback depends on this browser tab and PC staying awake. Your browser may block scheduled playback until you interact with the page; if so, use the Play now button when prompted.
+      <strong>Keep this page open and the PC awake.</strong> Schedules repeat weekly on their selected days, but run only while this page is open. If a queue becomes due while another is playing, the new queue replaces it. Browsers may block scheduled playback until you interact with the page; if so, use the Play now button when prompted.
     </aside>
   </main>
+
+  <template id="queue-template">
+    <article class="queue-card">
+      <div class="queue-header">
+        <div class="queue-name-wrap">
+          <label class="queue-name-label">Queue name</label>
+          <input class="queue-name" type="text" maxlength="60" required>
+        </div>
+        <button type="button" class="remove-queue secondary">Remove queue</button>
+      </div>
+      <div class="queue-time-wrap">
+        <label class="queue-time-label">Play at (your local time)</label>
+        <input class="queue-time" type="time" required>
+      </div>
+      <fieldset class="day-picker">
+        <legend>Repeat weekly on</legend>
+        <label><input type="checkbox" value="1"> Mon</label>
+        <label><input type="checkbox" value="2"> Tue</label>
+        <label><input type="checkbox" value="3"> Wed</label>
+        <label><input type="checkbox" value="4"> Thu</label>
+        <label><input type="checkbox" value="5"> Fri</label>
+        <label><input type="checkbox" value="6"> Sat</label>
+        <label><input type="checkbox" value="0"> Sun</label>
+      </fieldset>
+      <div class="track-heading">
+        <h3>Songs, in order</h3>
+        <button type="button" class="add-track secondary">Add song</button>
+      </div>
+      <div class="tracks"></div>
+      <p class="queue-status" role="status" aria-live="polite">Not scheduled.</p>
+    </article>
+  </template>
+
+  <template id="track-template">
+    <div class="track-row">
+      <div class="track-title">
+        <strong class="track-order"></strong>
+        <div class="track-controls">
+          <button type="button" class="move-track-up secondary" aria-label="Move song up">↑</button>
+          <button type="button" class="move-track-down secondary" aria-label="Move song down">↓</button>
+          <button type="button" class="remove-track secondary">Remove</button>
+        </div>
+      </div>
+      <label class="file-label">MP3 file on this PC</label>
+      <input class="track-file" type="file" accept="audio/mpeg,.mp3">
+      <p class="or">or</p>
+      <label class="url-label">Direct audio URL</label>
+      <input class="track-url" type="url" inputmode="url" placeholder="https://example.com/audio.mp3" autocomplete="url">
+      <label class="title-label">Song name (optional)</label>
+      <input class="track-name" type="text" maxlength="100" placeholder="Use the file name or link if blank">
+    </div>
+  </template>
 </body>
 </html>
