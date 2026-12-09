@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MP3 Web Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="panel">
+    <p class="eyebrow">LOCAL AUDIO SCHEDULER</p>
+    <h1>Schedule an MP3</h1>
+    <p class="intro">Choose a file on this PC or enter a direct audio URL, then pick when it should play.</p>
+
+    <section aria-labelledby="audio-heading">
+      <h2 id="audio-heading">1. Choose audio</h2>
+      <label for="audio-file">MP3 file on this PC</label>
+      <input id="audio-file" type="file" accept="audio/mpeg,.mp3">
+      <p class="or">or</p>
+      <label for="audio-url">Direct audio URL</label>
+      <input id="audio-url" type="url" inputmode="url" placeholder="https://example.com/audio.mp3" autocomplete="url">
+      <p class="hint">Use a direct link to an audio file, not a regular webpage. A selected local file stays in this browser.</p>
+    </section>
+
+    <section aria-labelledby="time-heading">
+      <h2 id="time-heading">2. Set playback time</h2>
+      <label for="play-at">Play once at (your local time)</label>
+      <input id="play-at" type="datetime-local" step="1">
+    </section>
+
+    <div class="actions">
+      <button id="schedule-button" type="button">Schedule playback</button>
+      <button id="play-now-button" type="button" class="secondary" hidden>Play now</button>
+      <button id="cancel-button" type="button" class="secondary" hidden>Cancel / stop</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Choose audio and a future time to get started.</p>
+
+    <audio id="audio-player" controls preload="none"></audio>
+
+    <aside class="notice">
+      <strong>Keep this page open.</strong> Playback depends on this browser tab and PC staying awake. Your browser may block scheduled playback until you interact with the page; if so, use the Play now button when prompted.
+    </aside>
+  </main>
+</body>
+</html>
