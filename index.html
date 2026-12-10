@@ -27,7 +27,8 @@
       <button id="cancel-button" type="button" class="secondary" hidden>Cancel schedules / stop</button>
       <button id="play-now-button" type="button" class="secondary" hidden>Play now</button>
     </div>
-    <p id="status" class="status" role="status" aria-live="polite">Add songs, choose days and a time for each queue, then schedule them.</p>
+    <p id="status" class="status" role="status" aria-live="polite">Loading saved queues...</p>
+    <p id="persistence-note" class="hint">Queue settings and selected MP3 files are saved in this browser on this PC. Previously scheduled queues resume after reload; canceled schedules stay saved but do not auto-start.</p>
 
     <audio id="audio-player" controls preload="none"></audio>
 
@@ -80,6 +81,7 @@
       </div>
       <label class="file-label">MP3 file on this PC</label>
       <input class="track-file" type="file" accept="audio/mpeg,.mp3">
+      <p class="saved-file" role="status" hidden></p>
       <p class="or">or</p>
       <label class="url-label">Direct audio URL</label>
       <input class="track-url" type="url" inputmode="url" placeholder="https://example.com/audio.mp3" autocomplete="url">

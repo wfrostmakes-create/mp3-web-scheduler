@@ -182,6 +182,17 @@ button:focus-visible {
   font-size: 0.86rem;
 }
 
+.saved-file {
+  margin: 6px 0;
+  color: #3159a8;
+  font-size: 0.84rem;
+}
+
+.saved-file.error,
+.hint.error {
+  color: #a12121;
+}
+
 .queue-status {
   min-height: 1.4em;
   margin: 12px 0 0;
@@ -288,6 +299,7 @@ audio {
   }
 
   .intro,
+  .saved-file,
   .or,
   .queue-status,
   .status {
